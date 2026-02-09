@@ -16,25 +16,20 @@ return {
       })
     end,
     config = function()
-      require("nvim-treesitter").install({
-        "python",
-        "cpp",
-        "c",
-        "lua",
-        "vim",
-        "vimdoc",
-        "markdown",
-        "markdown_inline",
-        "bash",
-        "json",
-        "yaml",
-      })
+      require("nvim-treesitter").setup({})
+
+      -- Only install missing parsers, not every startup
+      local wanted = { "python", "cpp", "c", "lua", "vim", "vimdoc", "markdown", "markdown_inline", "bash", "json", "yaml" }
+      local missing = {}
+      for _, lang in ipairs(wanted) do
+        if not pcall(vim.treesitter.language.add, lang) then
+          table.insert(missing, lang)
+        end
+      end
+      if #missing > 0 then
+        require("nvim-treesitter").install(missing)
+      end
     end,
-  },
-  {
-    "folke/ts-comments.nvim",
-    event = "VeryLazy",
-    opts = {},
   },
   {
     "windwp/nvim-autopairs",

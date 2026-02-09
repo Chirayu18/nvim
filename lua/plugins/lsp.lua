@@ -5,7 +5,7 @@ return {
     "mason-org/mason-lspconfig.nvim",
     {
       "saghen/blink.cmp",
-      dependencies = { "rafamadriz/friendly-snippets", "onsails/lspkind.nvim" },
+      dependencies = { "onsails/lspkind.nvim" },
       version = "*",
       opts = {
         sources = {
@@ -91,8 +91,7 @@ return {
     require("mason").setup({ ui = { border = "single" } })
     require("mason-lspconfig").setup({
       ensure_installed = {
-        "pyright", -- Python
-        "clangd", -- C++
+        "clangd",
       },
       handlers = {
         function(server_name)
